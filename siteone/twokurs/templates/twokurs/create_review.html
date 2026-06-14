@@ -1,0 +1,72 @@
+{% extends 'main/layout.html' %}
+
+
+{% block title %}Оставить отзыв{% endblock %}
+
+{% block content %}
+<!--<div class="features">-->
+<!--    <h1>Оставить отзыв</h1>-->
+<!--   <form method="post">-->
+<!--   {% csrf_token %}-->
+
+<!--       <div class="form-error">{{ form.non_field_errors }}</div>-->
+
+<!--       {% for f in form %}-->
+<!--<p><label class="form-label" for="{{ f.id_for_label }}">{{f.label}}: </label>{{ f }}</p>-->
+<!--<div class="form-error">{{ f.errors }}</div>-->
+<!--{% endfor %}-->
+<!--       <button type="submit">Оставить отзыв</button>-->
+<!--   </form>-->
+
+<h1 class="header">Отзывы</h1>
+
+<div class="modal-form-container2-large">
+    <h4>Уже учитесь у нас? Расскажите о ваших впечатлениях</h4>
+    <form method="post">
+        {% csrf_token %}
+
+       <div class="form-error">{{ form.non_field_errors }}</div>
+
+       {% for f in form %}
+<p><label class="form-label" for="{{ f.id_for_label }}">{{f.label}}: </label>{{ f }}</p>
+<div class="form-error">{{ f.errors }}</div>
+{% endfor %}
+        <button class="modal-signup-button" type="submit">Оставить отзыв</button>
+        <div class="modal-person-large">
+            *Нажимая на кнопку, Вы соглашаетесь на обработку персональных данных
+        </div>
+    </form>
+</div>
+
+
+
+    <h3 class="header">Отзывы других людей</h3>
+<ul class="review-list">
+    {% for review in reviews %}
+    <li class="review-item">
+        <div class="user-info">
+            <div><strong>Автор:</strong> {{ review.user }}</div>
+            <div><strong>Дата:</strong> {{ review.creation_date }}</div>
+        </div>
+        <div class="review-text">
+            <div class="user-info">
+                <div><strong>Оценка:</strong> {{ review.rating }}</div>
+                <div><strong>Инструктор:</strong> {{ review.instructor }}</div>
+                <div><strong>Машина:</strong> {{ review.car }}</div>
+            </div>
+        </div>
+        <div class="review-text">
+            <p><strong>Отзыв:</strong> {{ review.text }}</p>
+        </div>
+    </li>
+    {% empty %}
+    <li>Нет отзывов.</li>
+    {% endfor %}
+</ul>
+
+
+
+
+
+</div>
+{% endblock %}

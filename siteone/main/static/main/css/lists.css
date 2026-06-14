@@ -1,0 +1,191 @@
+/* Стили для списков различных элементов */
+.list-of-elements {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+/* Стили для карточки элемента из list*/
+.elements-card {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.list-photo-container {
+    height: 300px;
+    border: 2px solid red;
+}
+
+.list-of-elements-photo {
+  width: 100%;
+  height: auto;
+}
+
+/* блок в котором все элементы карточки элемента кроме фото. аналог details-info-list из детального просмотра */
+.element-info {
+  padding: 20px;
+}
+
+@media (min-width: 768px) {
+  .elements-card {
+    width: calc(50% - 10px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .elements-card {
+    width: calc(33.33% - 10px);
+  }
+}
+
+
+.btn-warning {
+  background-color: #dfb600;
+  border-color: #dfb600;
+}
+
+/* Стили для пагинации */
+.pagination {
+  margin-top: 20px;
+}
+
+.pagination .page-item.active .page-link {
+  background-color: #dfb600;
+  border-color: #dfb600;
+}
+
+.pagination .page-link {
+  color: #dfb600;
+}
+/* Стили для пагинации */
+/* Стили для списков различных элементов */
+
+
+
+.office-list-container {
+    width: 100%;
+    padding: 20px;
+}
+
+.office-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.office-card {
+    width: 100%;
+    margin-top: 7px;
+    margin-bottom: 7px;
+    display: flex;
+    align-items: center;
+    padding: 14px;
+    border-bottom: 3px solid #dfb600;
+}
+
+.office-photo-container {
+    width: 40%;
+    margin-right: 20px;
+}
+
+.office-photo {
+    width: 100%;
+    height: auto;
+}
+
+.office-info {
+    width: 75%;
+}
+
+.office-name {
+    font-size: 1.2em;
+    margin-bottom: 10px;
+}
+
+.office-address,
+.office-phone,
+.office-hours {
+    margin-bottom: 5px;
+}
+
+
+
+
+
+.question-list {
+    list-style-type: none;
+    padding: 0;
+}
+
+.question-item {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.question-item .user-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.question-item .question-text {
+    margin-bottom: 10px;
+}
+
+.question-item .answer-text {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #ddd;
+}
+
+
+
+
+
+
+
+.review-list {
+    list-style-type: none;
+    padding: 0;
+}
+
+.review-item {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.review-item .user-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.review-item .user-info div {
+    margin-right: 10px;
+}
+
+.review-item .review-details {
+    margin-bottom: 10px;
+}
+
+.review-item .review-text {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #ddd;
+}

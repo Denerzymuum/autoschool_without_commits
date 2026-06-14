@@ -1,0 +1,19 @@
+{% extends 'main/layout.html' %}
+
+{% block title %} {{ category.title }} {% endblock %}
+
+{% block content %}
+<div class="details-view-container">
+    <div class="details-info-list">
+        <h1 class="detail-base-name">{{ category.title }}</h1>
+        <p class="detail-base-info">{{ category.description }}</p> <br>
+        <p class="detail-base-info"><strong> Стоимость: </strong> {{ category.price }} рублей </p>
+        <a href="{% url 'categories' %}" class="mini-button back-button">Назад</a>
+    </div>
+
+    <div class="details-view-photo-container">
+        <img src="{{ category.photo.url }}" alt="{{ category.title }}" class="details-photo">
+    </div>
+</div>
+
+{% endblock %}

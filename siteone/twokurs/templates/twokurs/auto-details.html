@@ -1,0 +1,22 @@
+{% extends 'main/layout.html' %}
+
+{% block title %} {{ car.name }} {% endblock %}
+
+{% block content %}
+<div class="details-view-container">
+    <div class="details-info-list">
+        <h1 class="detail-base-name">{{ auto.name }}</h1>
+        <p class="detail-base-info">Год выпуска: {{ auto.year }}</p>
+        <p class="detail-base-info">Коробка передач: {{ auto.transmission }}</p>
+        <p class="detail-base-info">Категория обучения: {{ auto.category }}</p>
+        <p class="detail-base-info">Описание: <br> &nbsp;&nbsp;&nbsp; {{ auto.description }}</p>
+
+        <a href="{% url 'autopark' %}" class="mini-button back-button">Назад</a>
+    </div>
+
+    <div class="details-view-photo-container">
+        <img src="{{ auto.image.url }}" alt="{{ auto.name }}" class="details-photo">
+    </div>
+</div>
+
+{% endblock %}

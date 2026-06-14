@@ -1,0 +1,385 @@
+@font-face {
+    font-family: 'Regular';
+    src: url(../fonts/PT-Root-UI_Regular.ttf);
+}
+@font-face {
+    font-family: 'Medium';
+    src: url(../fonts/PT-Root-UI_Medium.ttf);
+}
+@font-face {
+    font-family: 'Bold';
+    src: url(../fonts/PT-Root-UI_Bold.ttf);
+}
+
+
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+html{
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+html a{
+    text-decoration: none;
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+
+/*Баннер на главной */
+.banner-block{
+  position: relative;
+    margin-top: -20px;
+}
+
+.sky,
+.house {
+  position: absolute;
+  z-index: -1;
+}
+
+.sky img {
+  max-width: 1920px;
+  height: 600px; /* Фиксированная высота */
+  display: block;
+  object-fit: cover; /* Обрезка изображения снизу */
+
+}
+
+.banner-wrap{
+    display: flex;
+    justify-content: center;
+    height: 600px;
+}
+
+.banner-container{
+    display: flex;
+    flex-direction: column;
+    width: 1170px;
+    max-width: 1170px;
+    margin-top: 80px;
+}
+
+.banner-container h1{
+    font-family: 'Medium';
+    font-size: 64px;
+    color: #fff;
+    width: 582px;
+    line-height: 100%;
+}
+
+.banner-container p{
+    font-family: 'Regular';
+    font-size: 20px;
+    color: #fff;
+    width:458px;
+	margin-top: 32px;
+	max-width: 100%;
+}
+/*Баннер на главной */
+
+
+
+/*Модальное окно на главной*/
+.modal-form-block {
+    display: none;
+    position: fixed;
+    z-index: 2;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 2944px;
+    max-height: 100%;
+    background-color: rgba(56, 56, 56, 0.5);
+    overflow: auto;
+    transition: .3s ease-in;
+    background-color: rgba(0,0,0,0.4);
+}
+
+
+
+.modal-form-container {
+    background-color: #fefefe;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 30px;
+    width: 570px;
+    border-radius: 15px;
+    overflow: auto;
+    height: 766px;
+    max-height: 100%;
+
+}
+
+.modal-form-container2{
+    padding-left: 30px;
+    padding-right: 40px;
+}
+
+
+.modal-form-container h1{
+    margin-top: 10px;
+    font-family: 'Bold';
+    font-size: 64px;
+    width: 430px;
+    padding-bottom: 20px;
+}
+
+.modal-form-container h2{
+    font-family: 'Bold';
+    font-size: 16px;
+    margin-top: 30px;
+    line-height: 150%;
+}
+
+.modal-form-container p{
+    font-family: 'Regular';
+    font-size: 16px;
+    line-height: 150%;
+}
+
+.close2 {
+    color: #383838;
+    float: right;
+    font-size: 64px;
+    font-weight: bold;
+    transition: .3s ease-in;
+}
+
+.close2:hover,
+.close2:focus {
+    color: #dfb600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .3s ease-in;
+}
+
+.modal-content2-b {
+    margin-top: 20px;
+}
+
+.modal-form-input{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 430px;
+      height: 54px;
+      background: #fff;
+      border-radius: 30px;
+      font-family: 'Regular';
+      font-size: 16px;
+      margin-top: 12px;
+      border: 1px solid #dfb600;
+    padding-left: 30px;
+}
+
+.modal-form-input input{
+    margin-left:35px;
+    margin-right: auto;
+    color: #dfb600;
+    font-size: 16px;
+    border: none;
+    outline: none;
+}
+
+.comment{
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    width: 430px;
+    height: 150px;
+    background: #fff;
+    border-radius: 30px;
+    font-family: 'Regular';
+    font-size: 16px;
+    margin-top: 12px;
+    border: 1px solid #dfb600;
+    padding-top: 10px
+}
+
+
+.comment input{
+    margin-left:35px;
+    margin-top: 15px;
+    margin-right: auto;
+    color: #dfb600;
+    font-size: 16px;
+    border: none;
+    outline: none;
+}
+
+.modal-person {
+    width: 430px;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    margin-top: 15px;
+    font-family: 'Regular';
+    font-size: 14px;
+    color: #383838;
+}
+
+
+
+
+
+
+/*Херня для форм в общем*/
+.form-label {
+    display: block;
+    margin-bottom: 10px;
+    color: #666;
+}
+
+.form-error {
+    color: red;
+    margin-bottom: 10px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+.modal-form-block-large {
+    display: none;
+    position: fixed;
+    z-index: 2;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    background-color: rgba(56, 56, 56, 0.5);
+    overflow: auto;
+    transition: .3s ease-in;
+    background-color: rgba(0,0,0,0.4);
+}
+
+.modal-form-container-large {
+    background-color: #fefefe;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 30px;
+    width: 80%;
+    max-width: 1200px;
+    border-radius: 15px;
+    overflow: auto;
+    height: auto;
+    max-height: 90%;
+}
+
+.modal-form-container2-large {
+    padding-left: 30px;
+    padding-right: 40px;
+}
+
+.modal-form-container-large h1 {
+    margin-top: 10px;
+    font-family: 'Bold';
+    font-size: 48px;
+    width: 100%;
+    padding-bottom: 20px;
+}
+
+.modal-form-container-large h2 {
+    font-family: 'Bold';
+    font-size: 16px;
+    margin-top: 30px;
+    line-height: 150%;
+}
+
+.modal-form-container-large p {
+    font-family: 'Regular';
+    font-size: 16px;
+    line-height: 150%;
+}
+
+.close2-large {
+    color: #383838;
+    float: right;
+    font-size: 48px;
+    font-weight: bold;
+    transition: .3s ease-in;
+}
+
+.modal-content2-b-large {
+    margin-top: 20px;
+}
+
+.modal-form-input-large {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 54px;
+    background: #fff;
+    border-radius: 30px;
+    font-family: 'Regular';
+    font-size: 16px;
+    margin-top: 12px;
+    border: 1px solid #dfb600;
+    padding-left: 30px;
+}
+
+.modal-form-input-large input {
+    margin-left: 35px;
+    margin-right: auto;
+    color: #dfb600;
+    font-size: 16px;
+    border: none;
+    outline: none;
+}
+
+.comment-large {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    width: 100%;
+    height: 150px;
+    background: #fff;
+    border-radius: 30px;
+    font-family: 'Regular';
+    font-size: 16px;
+    margin-top: 12px;
+    border: 1px solid #dfb600;
+    padding-top: 10px;
+}
+
+.comment-large input {
+    margin-left: 35px;
+    margin-top: 15px;
+    margin-right: auto;
+    color: #dfb600;
+    font-size: 16px;
+    border: none;
+    outline: none;
+}
+
+.modal-person-large {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    margin-top: 15px;
+    font-family: 'Regular';
+    font-size: 14px;
+    color: #383838;
+}

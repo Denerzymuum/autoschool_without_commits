@@ -1,0 +1,156 @@
+
+{% extends 'main/layout.html' %}
+{% load static %}
+{% block title %}{{ title }} {% endblock %}
+
+{% block content %}
+<div class="features">
+    <h1>{{ title }}</h1>
+
+
+
+    <div class="main-container">
+        <div class="banner-block">
+            <div class="banner-wrap">
+                <div class="sky">
+                    <img src="{% static 'main/img/banner5.jpg' %}">
+                </div>
+                <div class="banner-container">
+                    <h1>Обучение вождению </h1>
+                    <p>Предоставляем услуги обучения категориям B и C в любом удобном вам месте города</p>
+                    <a id="openModaltwoBtn">
+                        <div class="signup-button2">
+                            Бесплатная консультация
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+<!--    <h1>Оставить заявку </h1>-->
+<!--    <form method="post">-->
+<!--        {% csrf_token %}<br>-->
+<!--        {{ form2.phone_number }}<br>-->
+<!--        <span>{{ error }}</span>-->
+<!--        {{ form2.alternative_contact }}<br>-->
+<!--        {{ form2.comment }}<br>-->
+
+
+<!--        <button class="btn btn-success" type="submit">добавить статью</button>-->
+<!--    </form>-->
+
+
+</div>
+
+
+
+<!--    <div id="modalform" class="modal-form-block">-->
+<!--        <div class="modal-form-container">-->
+<!--            <span class="close2">&times;</span>-->
+<!--            <div class="modal-form-container2">-->
+<!--                <h1>Бесплатная консультация</h1>-->
+<!--                    <div class="modal-form-input">-->
+<!--                        <input type="text" placeholder="Номер телефона*">-->
+<!--                    </div>-->
+<!--                    <div class="modal-form-input">-->
+<!--                        <input type="text" placeholder="Альтернативный контакт">-->
+<!--                    </div>-->
+<!--                    <div class="modal-form-input-comment">-->
+<!--                        <input type="text" placeholder="Ваш комментарий">-->
+<!--                    </div>-->
+<!--                    <a href="#">-->
+<!--                        <div class="modal-signup-button">-->
+<!--                            Отправить-->
+<!--                        </div>-->
+<!--                    </a>-->
+<!--                    <div class="modal-person">-->
+<!--                        *Нажимая на кнопку, Вы соглашаетесь-->
+<!--                        <a id="openModalBtn">на обработку персональных данных</a>-->
+<!--                    </div>-->
+<!--             </div>-->
+<!--        </div>-->
+<!--    </div>-->
+
+
+
+
+
+
+
+
+<div id="modalform" class="modal-form-block">
+    <div class="modal-form-container">
+        <span class="close2">&times;</span>
+        <div class="modal-form-container2">
+            <h1>Бесплатная консультация</h1>
+            <form method="post">
+                {% csrf_token %}<br>
+                {{ form2.phone_number }}<br>
+                <span>{{ error }}</span>
+                {{ form2.alternative_contact }}<br>
+                {{ form2.comment }}<br>
+                <button class="modal-signup-button" type="submit">Отправить</button>
+                <div class="modal-person">
+                        *Нажимая на кнопку, Вы соглашаетесь
+                        <a id="openModalBtn">на обработку персональных данных</a>
+                    </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+
+<!--<div id="modalform" class="modal-form-block">-->
+<!--    <div class="modal-form-container">-->
+<!--        <span class="close2">&times;</span>-->
+<!--        <div class="modal-form-container2">-->
+<!--            <h1>Бесплатная консультация</h1>-->
+<!--            <form method="post">-->
+<!--                {% csrf_token %}-->
+
+<!--                    <input type="text" placeholder="Номер телефона*" class="modal-form-input">-->
+
+
+<!--                    <input type="text" placeholder="Альтернативный контакт" class="modal-form-input">-->
+
+
+<!--                    <input type="text" placeholder="Комментарий" class="modal-form-input comment">-->
+
+<!--                <button type="submit" class="modal-signup-button">Отправить</button>-->
+<!--                <div class="modal-person">-->
+<!--                    *Нажимая на кнопку, Вы соглашаетесь-->
+<!--                    <a id="openModalBtn">на обработку персональных данных</a>-->
+<!--                </div>-->
+<!--            </form>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</div>-->
+
+
+
+<!--<form method="post">&ndash;&gt;-->
+<!--        {% csrf_token %}<br>-->
+<!--        {{ form2.phone_number }}<br>-->
+<!--        <span>{{ error }}</span>-->
+<!--        {{ form2.alternative_contact }}<br>-->
+<!--        {{ form2.comment }}<br>-->
+
+
+<!--        <button class="btn btn-success" type="submit">добавить статью</button>-->
+<!--    </form>-->
+
+
+
+
+
+
+{% endblock %}

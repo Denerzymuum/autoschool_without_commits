@@ -1,0 +1,24 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}{{ article.title }}{% endblock %}
+
+{% block content %}
+<div class="features">
+
+
+    <div class="details-info-list">
+        <h1 class="detail-base-name">{{ article.title }}</h1>
+        <p class="detail-base-info">Возраст: {{ article.full_text }}</p>
+
+        <p class="detail-base-info">Рейтинг: {{ article.date }}</p>
+
+        <p class="detail-base-info"> О себе: <br> &nbsp;&nbsp;&nbsp; {{ instr.short_bio }}</p>
+
+        <a href="{% url 'news_home' %}" class="mini-button back-button">Назад</a>
+    </div>
+
+
+
+</div>
+
+{% endblock %}

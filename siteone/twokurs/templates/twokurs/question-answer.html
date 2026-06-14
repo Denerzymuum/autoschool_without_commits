@@ -1,0 +1,81 @@
+{% extends 'main/layout.html' %}
+
+{% block title %} Вопрос-Ответ {% endblock %}
+
+{% block content %}
+<div class="features">
+<h1 class="header"> Вопрос-Ответ</h1>
+
+
+<!--<form method="post">-->
+<!--{% csrf_token %}-->
+<!--<div class="form-error">-->
+<!--    {{ form.non_field_errors }}-->
+<!--</div>-->
+<!--    {% for f in form %}-->
+<!--    <p><label class="form-label" for="{{ f.id_for_label }}">{{f.label}}: </label>{{ f }}</p>-->
+<!--    <div class="form-error">-->
+<!--        {{ f.errors }}-->
+<!--    </div>-->
+<!--    {% endfor %}-->
+<!--   <button type="submit" class="signup-button2 qr">Отправить вопрос</button>-->
+<!--</form>-->
+
+
+
+
+
+
+
+<div class="modal-form-container2-large">
+    <h4>Оставьте свой вопрос, если не нашли ответ</h4>
+    <form method="post">
+        {% csrf_token %}<br>
+        {{ form.question_text }}<br>
+        <button class="modal-signup-button" type="submit">Отправить</button>
+        <div class="modal-person-large">
+            *Нажимая на кнопку, Вы соглашаетесь на обработку персональных данных
+        </div>
+    </form>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+<h2 class="header">Вопросы</h2>
+<ul class="question-list">
+    {% for question in quests %}
+    <li class="question-item">
+        <div class="user-info">
+            <div><strong>Автор:</strong> {{ question.user }}</div>
+            <div><strong>Дата:</strong> {{ question.question_time }}</div>
+        </div>
+        <div class="question-text">
+            <p><strong>Вопрос:</strong> {{ question.question_text }}</p>
+        </div>
+        <div class="answer-text">
+            <p><strong>Ответ:</strong>
+            {% if question.answer_text %}
+            {{ question.answer_text }}
+            {% else %}
+            Ответ не предоставлен.
+            {% endif %}
+            </p>
+        </div>
+    </li>
+    {% empty %}
+    <li>Нет вопросов.</li>
+    {% endfor %}
+</ul>
+</div>
+
+
+{% include 'main/test.html' %}
+{% endblock %}

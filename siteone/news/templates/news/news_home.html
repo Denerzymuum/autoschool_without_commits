@@ -1,0 +1,83 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}Новости на сайте{% endblock %}
+
+{% block content %}
+<div class="features">
+
+{% if news %}
+
+
+    <h2 class="header">Новости</h2>
+<ul class="question-list">
+    {% for new in news %}
+    <li class="question-item">
+        <div class="user-info">
+            <div><strong><h3>{{ new.title }}</h3></strong> </div>
+        </div>
+        <div class="user-info">
+            <div><strong></strong> {{ new.anons }}</div>
+            <div><strong>Дата:</strong> {{ new.date }}</div>
+        </div>
+
+
+        <div class="question-text">
+            <p><strong>Текст новости:</strong> {{ new.full_text|truncatechars:70 }}</p>
+        </div>
+<a href="{% url 'news-detail' new.slug %}" class="mini-button">Читать</a>
+    </li>
+    {% empty %}
+    <li>Нет вопросов.</li>
+    {% endfor %}
+</ul>
+
+
+
+{% if page_obj.has_other_pages %}
+            <nav class="pagination">
+                <ul class="pagination">
+                    {% if page_obj.has_previous %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ page_obj.previous_page_number }}">&laquo;</a>
+                        </li>
+                    {% else %}
+                        <li class="page-item disabled">
+                            <span class="page-link">&laquo;</span>
+                        </li>
+                    {% endif %}
+
+                    {% for p in paginator.page_range %}
+                        {% if page_obj.number == p %}
+                            <li class="page-item active">
+                                <span class="page-link">{{ p }}</span>
+                            </li>
+                        {% else %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ p }}">{{ p }}</a>
+                            </li>
+                        {% endif %}
+                    {% endfor %}
+
+                    {% if page_obj.has_next %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ page_obj.next_page_number }}">&raquo;</a>
+                        </li>
+                    {% else %}
+                        <li class="page-item disabled">
+                            <span class="page-link">&raquo;</span>
+                        </li>
+                    {% endif %}
+                </ul>
+            </nav>
+        {% endif %}
+
+
+{% else %}
+    <p>Новостей нет</p>
+
+    {% endif%}
+
+
+</div>
+
+{% endblock %}

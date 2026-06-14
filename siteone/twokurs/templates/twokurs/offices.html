@@ -1,0 +1,40 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}Офисы{% endblock %}
+
+{% block content %}
+<div class="office-list-container">
+    <h1>Офисы</h1>
+
+    {% if offices %}
+        <div class="office-list">
+            {% for office in offices %}
+                <div class="office-card">
+                    <div class="office-info">
+                        <h2 class="office-name">{{ office.name }}</h2>
+                        <p class="office-address">Адрес: {{ office.address }}</p>
+                        <p class="office-phone">Телефон: {{ office.phone_number }}</p>
+                        <p class="office-hours">Часы работы: {{ office.working_hours }}</p>
+                    </div>
+                    <div class="office-photo-container">
+                        {% if office.photo_1 %}
+                            <img src="{{ office.photo_1.url }}" alt="{{ office.name }}" class="office-photo">
+                        {% endif %}
+                    </div>
+                    <div class="office-photo-container">
+                    {% if office.photo_2 %}
+                            <img src="{{ office.photo_2.url }}" alt="{{ office.name }}" class="office-photo">
+                    {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>Офисов нет</p>
+    {% endif %}
+</div>
+
+
+
+
+{% endblock %}

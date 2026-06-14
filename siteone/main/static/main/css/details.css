@@ -1,0 +1,58 @@
+/* Стили для страниц с подробной информацией об элементах */
+.details-view-container {
+  display: flex;
+  justify-content: space-between;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.details-info-list {
+  flex: 1;
+  padding: 20px;
+}
+
+.list-base-name,
+.detail-base-name {
+  margin: 0 0 10px;
+  font-size: 24px;
+  color: #333;
+}
+
+.list-base-info,
+.detail-base-info{
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #666;
+}
+
+.details-view-photo-container {
+  flex: 1;
+  max-width: 50%;
+}
+
+.details-photo {
+  width: 100%;
+  height: auto;
+}
+
+.smoking-image {
+  max-width: 100px;
+  height: auto;
+}
+
+/* Стили для кнопки в детаилс*/
+.back-button {
+  background-color: #dfb600;
+  border-color: #dfb600;
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  display: block;
+  margin-top: 20px;
+  text-align: center;
+}

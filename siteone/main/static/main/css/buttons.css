@@ -1,0 +1,107 @@
+.signup-button1,
+.signup-button2,
+.signup-button3,
+.modal-signup-button{
+    display: flex;
+	align-items: center;
+    padding: 15px 35px 15px 35px;
+	justify-content: center;
+	gap: 10px;
+    border-radius: 30px;
+    font-family: 'Medium';
+    font-size: 16px;
+	transition: .1s ease-in;
+    list-style: none;
+    white-space: nowrap;
+}
+
+.signup-button1{
+    width: 191px;
+    height: 54px;
+    color: #fff;
+    background: #dfb600;
+}
+
+.signup-button1:hover{
+    background: #fff;
+    transition: .1s ease-in;
+	color: #dfb600;
+	border: 1px solid #dfb600;
+}
+
+.signup-button2{
+    width: 259px;
+    height: 54px;
+    border: 2px solid #000;
+    color: #000;
+    background: #fff;
+    margin-top: 40px;
+}
+
+.signup-button2:hover{
+    background: #fbcf11;
+    transition: .1s ease-in;
+	color: #000;
+	border: 2px solid #fbcf11;
+}
+
+.signup-button3{
+    width: 148px;
+    height: 54px;
+    color: #fff;
+    background: #dfb600;
+}
+
+.signup-button3:hover{
+    background: #fff;
+    transition: .1s ease-in;
+	color: #dfb600;
+	border: 1px solid #dfb600;
+}
+
+.modal-signup-button {
+    color: #000;
+    width: 430px;
+    height: 54px;
+    background: #dfb600;
+    transition: .1s ease-in;
+    margin-top: 12px;
+}
+
+.modal-signup-button:hover {
+    background: #fff;
+    transition: .1s ease-in;
+    color: #dfb600;
+    border: 1px solid #dfb600;
+}
+
+
+
+.mini-button {
+    display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+    border-radius: 5px;
+    font-family: 'Medium';
+    font-size: 16px;
+	transition: .1s ease-in;
+    list-style: none;
+    white-space: nowrap;
+    width: 160px;
+    height: 40px;
+    color: #000;
+    border: 2px solid  #000;
+    background: #fbcf11;
+    margin-top: 40px;
+}
+
+
+
+
+.mini-button:hover{
+    background: #fff;
+    transition: .1s ease-in;
+    color: #dfb600;
+    border: 2px solid #dfb600;
+}

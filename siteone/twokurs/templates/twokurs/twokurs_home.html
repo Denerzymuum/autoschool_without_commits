@@ -1,0 +1,179 @@
+{% extends 'main/layout.html' %}
+
+{% block title %} Хоум {% endblock %}
+
+{% block content %}
+<div class="features">
+    <h1>Категории</h1>
+
+{% if categs %}
+
+    {% for categ in categs %}
+        <div class="alert alert-warning">
+            <h3>{{ categ.title }}</h3>
+            <p>{{ categ.description }} годиков</p>
+            <p>{{ categ.price }}</p>
+            <div class="image-container">
+                <img src="{{ categ.photo.url }}" alt="My image">
+            </div>
+            <a href="{% url 'category-details' categ.id %}" class="btn btn-warning">Читать</a>
+        </div>
+    {% endfor %}
+
+
+    {% if page_obj.has_other_pages %}
+        <div class="alert alert-warning">
+            <p>ЗДЕСЬ ДОЛЖЕН ОТОБРАЖАТЬСЯ ПАГИНАТОР</p>
+            <nav class="list-pages">
+                <ul class="">
+                    {% if page_obj.has_previous %}
+                        <li class="page-num">
+                            <a href="?page={{ page_obj.previous_page_number }}" class="">&lt;</a>
+                        </li>
+                    {% endif %}
+                    {% for p in paginator.page_range %}
+                        {% if p == page_obj.number %}
+                            <li class="page-num page-num-selected">{{ p }} (текущая)</li>
+                        {% elif p >= page_obj.number|add:-2 and p <= page_obj.number|add:2 and p != page_obj.number %}
+                            <li class="page-num">
+                                <a href="?page={{ p }}" class="">{{ p }} страница</a>
+                            </li>
+                        {% endif %}
+                    {% endfor %}
+                    {% if page_obj.has_next %}
+                        <li class="page-num">
+                            <a href="?page={{ page_obj.next_page_number }}" class="">&gt;</a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+    {% endif %}
+
+
+{% else %}
+    <p>категорий пока нет</p>
+
+    {% endif%}
+
+    {# кОММЕНТАРИЙ #}
+</div>
+
+
+
+<div class="features">
+    <h1>Автопарк</h1>
+
+{% if autos %}
+
+    {% for auto in autos %}
+        <div class="alert alert-warning">
+            <h3>{{ auto.name }}</h3>
+            <p> Год выпуска {{ auto.year }}</p>
+            <a href="{% url 'auto-details' auto.id %}" class="btn btn-warning">Читать</a>
+
+        </div>
+    {% endfor %}
+
+
+    {% if page_obj.has_other_pages %}
+        <div class="alert alert-warning">
+            <p>ЗДЕСЬ ДОЛЖЕН ОТОБРАЖАТЬСЯ ПАГИНАТОР</p>
+            <nav class="list-pages">
+                <ul class="">
+                    {% if page_obj.has_previous %}
+                        <li class="page-num">
+                            <a href="?page={{ page_obj.previous_page_number }}" class="">&lt;</a>
+                        </li>
+                    {% endif %}
+                    {% for p in paginator.page_range %}
+                        {% if p == page_obj.number %}
+                            <li class="page-num page-num-selected">{{ p }} (текущая)</li>
+                        {% elif p >= page_obj.number|add:-2 and p <= page_obj.number|add:2 and p != page_obj.number %}
+                            <li class="page-num">
+                                <a href="?page={{ p }}" class="">{{ p }} страница</a>
+                            </li>
+                        {% endif %}
+                    {% endfor %}
+                    {% if page_obj.has_next %}
+                        <li class="page-num">
+                            <a href="?page={{ page_obj.next_page_number }}" class="">&gt;</a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+    {% endif %}
+
+
+{% else %}
+    <p>пока машин нет</p>
+
+    {% endif%}
+
+    {# кОММЕНТАРИЙ #}
+</div>
+
+
+
+<div class="features">
+    <h1>Инструкторы</h1>
+
+{% if instrs %}
+
+    {% for instr in instrs %}
+        <div class="alert alert-warning">
+            <h3>{{ instr.name }}</h3>
+            <p>{{ instr.age }} годиков</p>
+            <p>{{ instr.image }}</p>
+            <div class="image-container">
+                <img src="{{ instr.image.url }}" alt="My image">
+            </div>
+            <a href="{% url 'instructor-details' instr.id %}" class="btn btn-warning">Читать</a>
+
+        </div>
+    {% endfor %}
+
+
+    {% if page_obj.has_other_pages %}
+        <div class="alert alert-warning">
+            <p>ЗДЕСЬ ДОЛЖЕН ОТОБРАЖАТЬСЯ ПАГИНАТОР</p>
+            <nav class="list-pages">
+                <ul class="">
+                    {% if page_obj.has_previous %}
+                        <li class="page-num">
+                            <a href="?page={{ page_obj.previous_page_number }}" class="">&lt;</a>
+                        </li>
+                    {% endif %}
+                    {% for p in paginator.page_range %}
+                        {% if p == page_obj.number %}
+                            <li class="page-num page-num-selected">{{ p }} (текущая)</li>
+                        {% elif p >= page_obj.number|add:-2 and p <= page_obj.number|add:2 and p != page_obj.number %}
+                            <li class="page-num">
+                                <a href="?page={{ p }}" class="">{{ p }} страница</a>
+                            </li>
+                        {% endif %}
+                    {% endfor %}
+                    {% if page_obj.has_next %}
+                        <li class="page-num">
+                            <a href="?page={{ page_obj.next_page_number }}" class="">&gt;</a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+    {% endif %}
+
+
+{% else %}
+    <p>инстр нет</p>
+
+    {% endif%}
+
+    {# кОММЕНТАРИЙ #}
+</div>
+
+
+
+{% include 'main/test.html' %}
+{% endblock %}

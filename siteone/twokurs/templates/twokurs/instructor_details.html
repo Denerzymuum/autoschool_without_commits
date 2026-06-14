@@ -1,0 +1,30 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}{{ instructor.name }}{% endblock %}
+
+{% block content %}
+<div class="details-view-container">
+    <div class="details-info-list">
+        <h1 class="detail-base-name">{{ instr.name }}</h1>
+        <p class="detail-base-info">Возраст: {{ instr.age }}</p>
+        <p class="detail-base-info">Стаж: {{ instr.experience }} лет</p>
+        <p class="detail-base-info">Машина: {{ instr.car }}</p>
+        <p class="detail-base-info">Рейтинг: {{ instr.rating }}</p>
+
+        <p class="detail-base-info"> О себе: <br> &nbsp;&nbsp;&nbsp; {{ instr.short_bio }}</p>
+
+        {% if instr.smokes %}
+            <img src="path_to_smoking_image.jpg" alt="Smoking" class="smoking-image">
+        {% else %}
+            <img src="path_to_non_smoking_image.jpg" alt="Non-Smoking" class="smoking-image">
+        {% endif %}
+
+        <a href="{% url 'instructors' %}" class="mini-button back-button">Назад</a>
+    </div>
+
+    <div class="details-view-photo-container">
+        <img src="{{ instr.image.url }}" alt="{{ instr.name }}" class="details-photo">
+    </div>
+</div>
+
+{% endblock %}

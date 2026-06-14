@@ -1,0 +1,158 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>{% block title %} {% endblock %}</title>
+
+    <!-- Бутстрап из нового -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+
+    <!-- Просто стили -->
+    <link rel="stylesheet" href="{% static 'main/css/styles.css' %}">
+     <link rel="stylesheet" href="{% static 'main/css/main.css' %}">
+    <link rel="stylesheet" href="{% static 'main/css/header.css' %}">
+    <link rel="stylesheet" href="{% static 'main/css/lists.css' %}">
+    <link rel="stylesheet" href="{% static 'main/css/details.css' %}">
+    <link rel="stylesheet" href="{% static 'main/css/buttons.css' %}">
+    <!-- SwiperJS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+
+    <!-- Какая-то библиотека JS для новых скриптов -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+
+    <script>
+    $(document).ready(function() {
+        $('#id_phone_number').on('input', function() {
+            var value = $(this).val();
+            value = value.replace(/[^\d+]/g, ''); // Удаляем все символы, кроме цифр и +
+            if (value.length > 0 && value[0] !== '+') {
+                value = '+' + value; // Добавляем + в начало, если его нет
+            }
+            $(this).val(value.slice(0, 12)); // Ограничиваем длину ввода до 12 символов
+        });
+    });
+    </script>
+</head>
+
+
+<body>
+
+
+
+
+
+
+
+
+<header>
+    <div class="logo-container">
+        <a href="#">
+            <img src="{% static 'main/img/logo1.png' %}" alt="" id="logo">
+        </a>
+    </div>
+    <div class="menu">
+        <div class="authentification">
+            {% if request.user.is_authenticated %}
+                <a href="{% url 'logout' %}">Выйти</a>
+                <p>|</p>
+                <p>{{user.username}}</p>
+
+                {% if request.user.is_superuser or request.user.is_staff %}
+                    <a href="{% url 'admin:index' %}"><li>Админка</li></a>
+                {% endif %}
+            {% else %}
+            <a href="{% url 'login' %}">Войти</a>
+                <p>|</p>
+                <a href="{% url 'register' %}">Регистрация</a>
+            {% endif %}
+
+        </div>
+        <div class="contact">
+             <svg width="22" height="22" viewBox="0 0 22 22" fill="red" xmlns="http://www.w3.org/2000/svg">
+                 <circle cx="11" cy="11" r="11" fill="#000"/>
+                 <path fill-rule="evenodd" clip-rule="evenodd" d="M10.7659 11.2362C12.7604 13.2302 13.2129 10.9234 14.4828 12.1924C15.7071 13.4164 16.4108 13.6616 14.8596 15.2124C14.6653 15.3685 13.4308 17.2471 9.0923 12.9098C4.75326 8.572 6.63079 7.33622 6.78698 7.14197C8.34193 5.58692 8.58293 6.29469 9.80725 7.51866C11.0772 8.78825 8.77133 9.24221 10.7659 11.2362Z" fill="white"/>
+             </svg>
+            <p> +66667367676</p>
+        </div>
+        <div class="contact special-contact">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M0.00239543 9.00133C0.00134136 4.0311 4.02756 0.0010585 8.99519 3.88361e-06C10.6792 -0.00164835 12.3298 0.469695 13.7592 1.36042C17.9759 3.98796 19.2653 9.53809 16.6391 13.757C14.0129 17.9759 8.46566 19.266 4.24898 16.6384L0.501179 17.9771C0.460808 17.9917 0.418189 17.999 0.375253 17.9988C0.32898 17.9989 0.283128 17.9903 0.239947 17.9737C0.0468419 17.8991 -0.0492889 17.682 0.0252335 17.4888L1.42465 13.8561C0.496366 12.4072 0.00274678 10.7224 0.00239543 9.00133ZM11.7903 9.78789C12.3653 10.0879 13.2835 10.5378 13.2835 10.5378C13.4116 10.601 13.4927 10.7316 13.4926 10.8746V11.6245C13.3041 12.7167 12.3516 13.5108 11.2439 13.4994C10.0664 13.4994 7.80576 12.091 6.85605 11.14C5.90634 10.1891 4.49793 7.92726 4.49793 6.74985C4.48655 5.64159 5.28022 4.68863 6.37181 4.5H7.12136C7.26278 4.50014 7.39204 4.5799 7.45567 4.70625C7.45567 4.70699 7.90913 5.62492 8.20522 6.20089C8.53876 6.85183 7.91289 7.61604 7.55609 7.97676C7.77112 8.53708 8.09577 9.04877 8.51104 9.48191C8.94401 9.89732 9.45545 10.2221 10.0154 10.4374C10.3752 10.0804 11.1397 9.45266 11.7903 9.78789Z" />
+            </svg>
+            <svg width="18" height="15" viewBox="0 0 18 15" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M16.4654 0.132424C16.4654 0.132424 18.1306 -0.516861 17.9918 1.05998C17.9455 1.70927 17.5293 3.98177 17.2055 6.4398L16.0954 13.7211C16.0954 13.7211 16.0029 14.7878 15.1703 14.9733C14.3377 15.1588 13.0889 14.324 12.8576 14.1385C12.6726 13.9994 9.38863 11.9123 8.23226 10.892C7.90848 10.6138 7.53845 10.0572 8.27851 9.40795L13.1352 4.77021C13.6902 4.21367 14.2453 2.9151 11.9326 4.49194L5.45705 8.89782C5.45705 8.89782 4.71699 9.36158 3.3294 8.94419L0.322895 8.01664C0.322895 8.01664 -0.787196 7.32098 1.10921 6.62528C5.73459 4.44553 11.4238 2.2194 16.4654 0.132424Z"/>
+            </svg>
+        </div>
+        <svg height="1" viewBox="0 0 682 1" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="682" height="1" fill="#E6EDF8"/>
+        </svg>
+        <div class="navigation">
+            <!-- как проходит обучение -->
+            <li> <a href="{% url 'home' %}"> Главная </a> </li>
+            <li> <a href="{% url 'news_home' %}"> Новости </a> </li>
+            <li> <a href="{% url 'question-answer' %}">Вопрос - ответ</a> </li>
+            <li> <a href="{% url 'create_review' %}">Отзывы</a> </li>
+            <div class="dropdown">
+                <a href="#About-company">О нас &#9660</a>
+                <div class="dropdown-content">
+                    <a href="{% url 'about' %}">Об организации</a>
+                    <a href="{% url 'categories' %}">Категории обучения</a>
+                    <a href="{% url 'instructors' %}">Инструкторы</a>
+                    <a href="{% url 'autopark' %}">Автопарк</a>
+                    <a href="{% url 'offices' %}">Расположение офисов</a>
+                </div>
+              </div>
+            <li> <a href="{% url 'schedule' %}">Расписание</a> </li>
+        </div>
+    </div>
+    <a id="openModalthreeBtn"></a>
+        <div class="button-call">
+            Заказать звонок
+        </div>
+    </a>
+</header>
+
+
+    <main>
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+<div id="dalform" class="modal-form-block">
+    <div class="modal-form-container">
+        <span class="close3">&times;</span>
+        <div class="modal-form-container2">
+            <h1>Бесплатная консультация</h1>
+            <form method="post">
+                {% csrf_token %}<br>
+                {{ form2.phone_number }}<br>
+                <span>{{ error }}</span>
+                {{ form2.alternative_contact }}<br>
+                {{ form2.comment }}<br>
+                <button class="modal-signup-button" type="submit">Отправить</button>
+                <div class="modal-person">
+                        *Нажимая на кнопку, Вы соглашаетесь
+                        <a id="openModBtn">на обработку персональных данных</a>
+                    </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+
+
+<script src="{% static 'main/js/modal-form.js' %}"></script>
+<!--<script src="{% static 'main/js/modal-form1.js' %}"></script>-->
+</body>
+
+</html>
